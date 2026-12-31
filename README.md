@@ -73,6 +73,11 @@ Example `settings.json` (LM Studio):
 - **Continue previous work**: Ask the model to read the latest record (e.g. `"Read the latest work log and continue"`).
 - **Greetings**: Messages like `hi` / `hello` / `안녕` trigger a local intake prompt without calling the GPU server; send a concrete task or question to invoke the model.
 
+## Tested Model Setup
+
+- **Muse-Glimmer-1.5-30B-NVFP4** (`start_muse_glimmer_1.5_30b_nvfp4`, vLLM on `http://127.0.0.1:8038/v1`): verified model discovery, `/tokenize` context sizing, streaming chat responses, `tool_choice: "required"` tool calls, and multi-round Agent-mode tool execution (`run_terminal`, `write_file`, etc.).
+- **Muse-Glimmer-30B-UD-Q8_K_XL** (llama.cpp on `http://127.0.0.1:8038/v1`): verified model discovery, `/props` context/vision detection, and streaming responses.
+
 ## Development & Verification
 
 ```bash
