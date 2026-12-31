@@ -1,0 +1,373 @@
+﻿{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "qwen2_vl_7b_q5",
+      "display_name": "Qwen2-VL-7B Q5",
+      "aliases": ["qwen2-vl-7b", "qwen2_vl_7b"],
+      "port": 8038,
+      "context": 8192,
+      "gpu_layers": 99,
+      "capabilities": ["vision", "ocr", "translation"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Qwen2-VL-7B-Instruct-GGUF/Qwen2-VL-7B-Instruct-Q5_K_M.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Qwen2-VL-7B-Instruct-GGUF/mmproj-Qwen2-VL-7B-Instruct-f16.gguf"
+    },
+    {
+      "id": "qwen2_vl_7b_q8",
+      "display_name": "Qwen2-VL-7B Q8",
+      "aliases": ["qwen2-vl-7b-q8", "qwen2_vl_7b_q8"],
+      "port": 8038,
+      "context": 8192,
+      "gpu_layers": 99,
+      "capabilities": ["vision", "ocr", "translation"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Qwen2-VL-7B-Instruct-GGUF/Qwen2-VL-7B-Instruct-Q8_0.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Qwen2-VL-7B-Instruct-GGUF/mmproj-Qwen2-VL-7B-Instruct-f16.gguf"
+    },
+    {
+      "id": "qwen2_vl_7b_q6",
+      "display_name": "Qwen2-VL-7B Q6",
+      "aliases": ["qwen2-vl-7b-q6", "qwen2_vl_7b_q6"],
+      "port": 8038,
+      "context": 8192,
+      "gpu_layers": 99,
+      "capabilities": ["vision", "ocr", "translation"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Qwen2-VL-7B-Instruct-GGUF/Qwen2-VL-7B-Instruct-Q6_K.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Qwen2-VL-7B-Instruct-GGUF/mmproj-Qwen2-VL-7B-Instruct-f16.gguf"
+    },
+    {
+      "id": "qwen38_ud_q5",
+      "display_name": "Qwen3.8-27B UD Q5",
+      "aliases": ["qwen3.8-27b-ud-q5kxl", "qwen3.8-27b-ud"],
+      "port": 8060,
+      "context": 32768,
+      "gpu_layers": 30,
+      "capabilities": ["vision", "ocr", "translation", "chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q5_K_XL.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3.8-27B-GGUF/mmproj-F16.gguf"
+    },
+    {
+      "id": "qwen35_hauhaucs_aggressive_q6",
+      "display_name": "Qwen3.5-9B Uncensored HauhauCS Aggressive Q6",
+      "aliases": [
+        "qwen3.5-9b-uncensored-hauhaucs-aggressive-q6",
+        "qwen35_hauhaucs_aggressive_q6",
+        "qwen35vl_9b_uncensored_q6"
+      ],
+      "port": 8047,
+      "context": 152144,
+      "gpu_layers": 0,
+      "capabilities": ["vision", "ocr", "translation", "chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q6_K.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive/mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf"
+    },
+    {
+      "id": "qwen38_ud_q6",
+      "display_name": "Qwen3.8-27B UD Q6",
+      "aliases": ["qwen3.8-27b-ud-q6kxl"],
+      "port": 8060,
+      "context": 32768,
+      "gpu_layers": 30,
+      "capabilities": ["vision", "ocr", "translation", "chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q6_K_XL.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3.8-27B-GGUF/mmproj-F16.gguf"
+    },
+    {
+      "id": "qwen38_ud_q8",
+      "display_name": "Qwen3.8-27B UD Q8",
+      "aliases": ["qwen3.8-27b-ud-q8kxl"],
+      "port": 8060,
+      "context": 32768,
+      "gpu_layers": 30,
+      "capabilities": ["vision", "ocr", "translation", "chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q8_K_XL.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3.8-27B-GGUF/mmproj-F16.gguf"
+    },
+    {
+      "id": "muse_glimmer_30b_q4",
+      "display_name": "Muse Glimmer 30B Q4",
+      "aliases": ["muse-glimmer-30b-q4", "muse_glimmer_30b_q4"],
+      "port": 8050,
+      "context": 16384,
+      "gpu_layers": 20,
+      "capabilities": ["vision", "ocr", "translation", "chat"],
+      "min_llama_build": "b10472",
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Muse-Glimmer-30B-GGUF/Muse-Glimmer-30B-UD-Q4_K_XL.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Muse-Glimmer-30B-GGUF/mmproj-Muse-Glimmer-30B-BF16.gguf"
+    },
+    {
+      "id": "muse_glimmer_30b_q5",
+      "display_name": "Muse Glimmer 30B Q5",
+      "aliases": ["muse-glimmer-30b-q5", "muse_glimmer_30b_q5"],
+      "port": 8050,
+      "context": 12288,
+      "gpu_layers": 16,
+      "capabilities": ["vision", "ocr", "translation", "chat"],
+      "min_llama_build": "b10472",
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Muse-Glimmer-30B-GGUF/Muse-Glimmer-30B-UD-Q5_K_XL.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Muse-Glimmer-30B-GGUF/mmproj-Muse-Glimmer-30B-BF16.gguf"
+    },
+    {
+      "id": "muse_glimmer_30b_q6",
+      "display_name": "Muse Glimmer 30B Q6",
+      "aliases": ["muse-glimmer-30b-q6", "muse_glimmer_30b_q6"],
+      "port": 8050,
+      "context": 8192,
+      "gpu_layers": 14,
+      "capabilities": ["vision", "ocr", "translation", "chat"],
+      "min_llama_build": "b10472",
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Muse-Glimmer-30B-GGUF/Muse-Glimmer-30B-UD-Q6_K_XL.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Muse-Glimmer-30B-GGUF/mmproj-Muse-Glimmer-30B-BF16.gguf"
+    },
+    {
+      "id": "muse_glimmer_30b_q8",
+      "display_name": "Muse Glimmer 30B Q8",
+      "aliases": ["muse-glimmer-30b-q8", "muse_glimmer_30b_q8"],
+      "port": 8050,
+      "context": 8192,
+      "gpu_layers": 10,
+      "capabilities": ["vision", "ocr", "translation", "chat"],
+      "min_llama_build": "b10472",
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Muse-Glimmer-30B-GGUF/Muse-Glimmer-30B-UD-Q8_K_XL.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Muse-Glimmer-30B-GGUF/mmproj-Muse-Glimmer-30B-BF16.gguf"
+    },
+    {
+      "id": "functiongemma_270m",
+      "display_name": "FunctionGemma-270M",
+      "aliases": ["functiongemma_270m", "functiongemma-270m", "helper-270m"],
+      "port": 8005,
+      "context": 262144,
+      "gpu_layers": 99,
+      "capabilities": ["chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/functiongemma-270m-it-GGUF/functiongemma-270m-it-Q8_0.gguf"
+    },
+    {
+      "id": "gemma4_12b_obliterated_v2_q8",
+      "display_name": "Gemma-4-12B-OBLITERATED-v2 Q8_0",
+      "aliases": ["gemma4_12b_obliterated_v2_q8", "gemma-4-12b-obliterated-v2", "gemma4-12b-obliterated"],
+      "port": 8034,
+      "context": 65536,
+      "gpu_layers": 40,
+      "capabilities": ["chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Gemma-4-12B-OBLITERATED/Gemma-4-12B-OBLITERATED-v2-Q8_0.gguf"
+    },
+    {
+      "id": "internvl3_8b_ud_q6k",
+      "display_name": "InternVL3-8B UD Q6_K_XL",
+      "aliases": ["internvl3_8b_ud_q6k", "internvl3-8b", "internvl3-8b-ud-q6kxl"],
+      "port": 8035,
+      "context": 262144,
+      "gpu_layers": 0,
+      "capabilities": ["vision", "ocr", "chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/InternVL3-8B-Instruct-GGUF/InternVL3-8B-Instruct-UD-Q6_K_XL.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/InternVL3-8B-Instruct-GGUF/mmproj-F16.gguf"
+    },
+    {
+      "id": "exaone35_7b_q6k",
+      "display_name": "EXAONE-3.5-7.8B Q6_K",
+      "aliases": ["exaone35_7b_q6k", "exaone-3.5-7.8b", "exaone35-7b"],
+      "port": 8053,
+      "context": 128000,
+      "gpu_layers": 0,
+      "capabilities": ["chat", "translation"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/EXAONE-3.5-7.8B-Instruct-GGUF/EXAONE-3.5-7.8B-Instruct-Q6_K.gguf"
+    },
+    {
+      "id": "exaone45_33b_q5k",
+      "display_name": "EXAONE-4.5-33B Q5_K_M",
+      "aliases": ["exaone45_33b_q5k", "exaone-4.5-33b", "exaone45-33b"],
+      "port": 8054,
+      "context": 262144,
+      "gpu_layers": 999,
+      "capabilities": ["vision", "ocr", "chat", "translation"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/LGAI-EXAONEEXAONE-4.5-33B-GGUF/EXAONE-4.5-33B-Q5_K_M.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/LGAI-EXAONEEXAONE-4.5-33B-GGUF/mmproj-EXAONE-4.5-33B-BF16.gguf"
+    },
+    {
+      "id": "qwen36_27b_uncensored_q8kp",
+      "display_name": "Qwen3.6-27B Uncensored Q8_K_P",
+      "aliases": ["qwen36_27b_uncensored_q8kp", "qwen3.6-27b-uncensored"],
+      "port": 8057,
+      "context": 262144,
+      "gpu_layers": 8,
+      "capabilities": ["vision", "ocr", "chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3.6-27B-Uncensored-HauhauCS-Balanced/Qwen3.6-27B-Uncensored-HauhauCS-Balanced-Q8_K_P.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3.6-27B-Uncensored-HauhauCS-Balanced/mmproj-Qwen3.6-27B-Uncensored-HauhauCS-Balanced-f16.gguf"
+    },
+    {
+      "id": "eeve_korean_10_8b_q6k",
+      "display_name": "EEVE-Korean-Instruct-10.8B Q6_K",
+      "aliases": ["eeve_korean_10_8b_q6k", "eeve-korean-10.8b", "eeve-10.8b"],
+      "port": 8058,
+      "context": 64000,
+      "gpu_layers": 90,
+      "capabilities": ["chat", "translation"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Bllossomllama-3.1-Korean-Bllossom-Vision-8B/EEVE-Korean-Instruct-10.8B-v1.0.Q6_K.gguf"
+    },
+    {
+      "id": "exaone_deep_32b_q6k",
+      "display_name": "EXAONE-Deep-32B Q6_K",
+      "aliases": ["exaone_deep_32b_q6k", "exaone-deep-32b"],
+      "port": 8058,
+      "context": 32768,
+      "gpu_layers": 40,
+      "capabilities": ["chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/LGAI-EXAONEEXAONE-Deep-32B/EXAONE-Deep-32B-Q6_K.gguf"
+    },
+    {
+      "id": "exaone_deep_7b_q6k",
+      "display_name": "EXAONE-Deep-7.8B Q6_K",
+      "aliases": ["exaone_deep_7b_q6k", "exaone-deep-7.8b"],
+      "port": 8059,
+      "context": 32768,
+      "gpu_layers": 999,
+      "capabilities": ["chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/LGAI-EXAONEEXAONE-Deep-7.8B-GGUF/EXAONE-Deep-7.8B-Q6_K.gguf"
+    },
+    {
+      "id": "qwopus36_27b_coder_mtp_q6k",
+      "display_name": "Qwopus3.6-27B-Coder-MTP Q6_K",
+      "aliases": ["qwopus36_27b_coder_mtp_q6k", "qwopus3.6-27b-coder-mtp"],
+      "port": 8062,
+      "context": 64000,
+      "gpu_layers": 40,
+      "capabilities": ["vision", "ocr", "chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Qwopus3.6-27B-Coder-MTP-GGUF/Qwopus3.6-27B-Coder-MTP-Q6_K.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Qwopus3.6-27B-Coder-MTP-GGUF/mmproj-F32.gguf"
+    },
+    {
+      "id": "qwopus36_27b_coder_mtp_q6k_8gb",
+      "display_name": "Qwopus3.6-27B-Coder-MTP Q6_K (8GB profile)",
+      "aliases": ["qwopus36_27b_coder_mtp_q6k_8gb", "qwopus-8gb"],
+      "port": 8038,
+      "context": 32768,
+      "gpu_layers": 20,
+      "capabilities": ["vision", "ocr", "chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Qwopus3.6-27B-Coder-MTP-GGUF/Qwopus3.6-27B-Coder-MTP-Q6_K.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Qwopus3.6-27B-Coder-MTP-GGUF/mmproj-F32.gguf",
+      "notes": "same file as qwopus36_27b_coder_mtp_q6k, lower ngl/ctx for 8GB VRAM cards (untested on real 8GB hardware, ngl scaled proportionally from the 12GB profile)"
+    },
+    {
+      "id": "hyperclovax_vision_3b_q4km",
+      "display_name": "HyperCLOVAX-SEED-Vision-Instruct-3B Q4_K_M",
+      "aliases": ["hyperclovax_vision_3b_q4km", "hyperclovax-vision-3b"],
+      "port": 8065,
+      "context": 32768,
+      "gpu_layers": 40,
+      "capabilities": ["vision", "ocr"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/HyperCLOVAX-SEED-Vision-Instruct-3B-GGUF/HyperCLOVAX-SEED-Vision-Instruct-3B-Q4_K_M.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/HyperCLOVAX-SEED-Vision-Instruct-3B-GGUF/mmproj-HyperCLOVAX-SEED-Vision-Instruct-3B-f16.gguf"
+    },
+    {
+      "id": "fastcontext_4b_q5km",
+      "display_name": "FastContext-1.0-4B Q5_K_M",
+      "aliases": ["fastcontext_4b_q5km", "fastcontext-4b"],
+      "port": 8066,
+      "context": 150000,
+      "gpu_layers": 99,
+      "capabilities": ["chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/FastContext-1.0-4B-SFT-Q5_K_M-GGUF/fastcontext-1.0-4b-sft-q5_k_m.gguf"
+    },
+    {
+      "id": "gemma4_31b_hauhaucs_balanced_mtp_q4km",
+      "display_name": "Gemma4-31B QAT Uncensored HauhauCS Balanced MTP Q4_K_M",
+      "aliases": [
+        "gemma4_31b_hauhaucs_balanced_mtp_q4km",
+        "gemma4-31b-hauhaucs-balanced-mtp",
+        "gemma4-31b-qat-uncensored-hauhaucs-balanced-mtp"
+      ],
+      "port": 8038,
+      "context": 16384,
+      "gpu_layers": 16,
+      "capabilities": ["vision", "chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Gemma4-31B-QAT-Uncensored-HauhauCS-Balanced-MTP/Gemma4-31B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/gemma-4-31B-it-qat-GGUF unsloth/mmproj-F16.gguf",
+      "notes": "bundled mmproj crashes llama.dll on any build (using Unsloth mmproj instead). MTP draft abandoned: even on build b10472 it fails with 'Gemma4Assistant requires cxt_other to be set' (internal, no CLI flag fixes it) - do not add --model-draft/--spec-type draft-mtp"
+    },
+    {
+      "id": "gpt_oss_20b_hauhaucs_aggressive_mxfp4",
+      "display_name": "GPT-OSS-20B Uncensored HauhauCS Aggressive MXFP4",
+      "aliases": [
+        "gpt_oss_20b_hauhaucs_aggressive_mxfp4",
+        "gpt-oss-20b-hauhaucs-aggressive",
+        "gpt-oss-20b-uncensored-hauhaucs-aggressive"
+      ],
+      "port": 8038,
+      "context": 16384,
+      "gpu_layers": 99,
+      "capabilities": ["chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/GPT-OSS-20B-Uncensored-HauhauCS-Aggressive/GPT-OSS-20B-Uncensored-HauhauCS-MXFP4-Aggressive.gguf"
+    },
+    {
+      "id": "qwen38_27b_gsq_rco_iq3s",
+      "display_name": "Qwen3.8-27B GSQ-RCO IQ3_S",
+      "aliases": [
+        "qwen38_27b_gsq_rco_iq3s",
+        "qwen3.8-27b-gsq-rco-iq3s",
+        "qwen3.8-27b-gsq-rco"
+      ],
+      "port": 8038,
+      "context": 16384,
+      "gpu_layers": 99,
+      "capabilities": ["vision", "chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3.8-27B-GSQ-RCO-GGUF/Qwen3.8-27B-GSQ-RCO-IQ3_S.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3.8-27B-GSQ-RCO-GGUF/mmproj-Qwen3.8-27B-BF16.gguf"
+    },
+    {
+      "id": "qwen38_27b_gsq_rco_iq3xxs_mtp",
+      "display_name": "Qwen3.8-27B GSQ-RCO IQ3_XXS MTP",
+      "aliases": [
+        "qwen38_27b_gsq_rco_iq3xxs_mtp",
+        "qwen3.8-27b-gsq-rco-iq3xxs-mtp"
+      ],
+      "port": 8038,
+      "context": 16384,
+      "gpu_layers": 99,
+      "capabilities": ["vision", "chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3.8-27B-GSQ-RCO-GGUF/Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf",
+      "mmproj_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3.8-27B-GSQ-RCO-GGUF/mmproj-Qwen3.8-27B-BF16.gguf",
+      "min_llama_build": "b10472",
+      "notes": "self-contained MTP build (model file itself carries the MTP head); load with --spec-type draft-mtp only, no --model-draft needed"
+    },
+    {
+      "id": "qwen3_8b_gsq_q3km",
+      "display_name": "Qwen3-8B GSQ Q3_K_M",
+      "aliases": [
+        "qwen3_8b_gsq_q3km",
+        "qwen3-8b-gsq-q3km",
+        "qwen3-8b-gsq"
+      ],
+      "port": 8038,
+      "context": 32768,
+      "gpu_layers": 99,
+      "capabilities": ["chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3-8B-GGUF-GSQ/qwen3-8b-Q3_K_M.gguf"
+    },
+    {
+      "id": "qwen3_8b_gsq_q3km_8gb_fast",
+      "display_name": "Qwen3-8B GSQ Q3_K_M (8GB fast profile)",
+      "aliases": ["qwen3_8b_gsq_q3km_8gb_fast", "qwen3-8b-gsq-fast"],
+      "port": 8038,
+      "context": 65536,
+      "gpu_layers": 99,
+      "capabilities": ["chat"],
+      "model_path": "<PROJECT_DIR>/AI-Model-Local/Qwen3-8B-GGUF-GSQ/qwen3-8b-Q3_K_M.gguf",
+      "notes": "same file as qwen3_8b_gsq_q3km, larger ctx + flash-attn on since the 3.84GB model leaves plenty of headroom even on 8GB cards"
+    },
+    {
+      "id": "llama33_70b_nvfp4",
+      "display_name": "Llama-3.3-70B NVFP4 (vLLM)",
+      "aliases": [
+        "llama-3.3-70b-instruct-nvfp4",
+        "llama33_70b_nvfp4",
+        "llama-3.3-70b"
+      ],
+      "port": 8038,
+      "context": 11904,
+      "capabilities": ["chat"],
+      "model_path": "<MODELS_DIR>/Llama-3.3-70B-Instruct-NVFP4",
+      "notes": "vLLM in WSL on 3x RTX 5060 Ti (<LAUNCHER_SCRIPT>), shared port 8038; --max-model-len auto (11904 measured); no /props, context from /v1/models; tool parser llama3_json"
+    }
+  ]
+}
+
+

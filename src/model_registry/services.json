@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "legacy_shared_ports": [8058],
+  "services": {
+    "amd_gpu_llm": {
+      "active_port": 8038,
+      "protocol": "openai-compatible",
+      "single_model": true,
+      "description": "One active AMD GPU LLM/Vision model"
+    },
+    "cpu_llm": {
+      "active_port": 8090,
+      "protocol": "openai-compatible",
+      "single_model": true,
+      "description": "CPU-only LLM models"
+    },
+    "tts_moss": {
+      "active_port": 8071,
+      "protocol": "audio-speech",
+      "single_model": true,
+      "description": "MOSS realtime TTS"
+    },
+    "tts_supertonic": {
+      "active_port": 8072,
+      "protocol": "audio-speech",
+      "single_model": true,
+      "description": "Supertonic-3 TTS"
+    },
+    "stt": {
+      "active_port": 8070,
+      "protocol": "speech-to-text",
+      "single_model": true,
+      "description": "Whisper/STT services"
+    }
+  }
+}

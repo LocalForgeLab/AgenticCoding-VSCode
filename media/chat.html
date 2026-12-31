@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';
+        img-src data: blob:;
+        style-src 'unsafe-inline';
+        script-src 'unsafe-inline';"
+    />
+    <style>
+      /*INJECT_CSS*/
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <button onclick="newChat()">New chat</button>
+      <button onclick="continueResp()">Continue</button>
+      <button onclick="saveDiff()">Save diff</button> </div
+    ><div id="messages"></div>
+    <div id="input-area">
+      <div id="input-container">
+        <textarea
+          id="draft"
+          placeholder="Describe what to build"
+          rows="1"
+        ></textarea>
+        <div class="control-row">
+          <div class="controls-left">
+            <div
+              class="control-item"
+              style="font-size: 14px"
+              title="Add context"
+              onclick="addContext()"
+              >+</div
+            >
+            <div
+              class="control-item"
+              title="Select mode"
+              style="
+                color: var(--vscode-foreground);
+                font-weight: 500;
+                position: relative;
+              "
+            >
+              <span style="font-size: 12px; margin-right: 2px">&#10022;</span>
+              <select id="mode-select" title="Select Mode">
+                <option value="ask">Ask</option>
+                <option value="design">Design</option>
+                <option value="agent" selected>Agent</option>
+              </select>
+            </div>
+            <div class="separator"></div>
+            <div class="model-controls">
+              <select
+                id="server-select"
+                title="서버 선택"
+                onchange="onServerChange()"
+              >
+                <option value="">Auto</option>
+                <option value="8038">:8038</option>
+                <option value="8045">:8045</option>
+                <option value="8051">:8051</option>
+                <option value="8052">:8052</option>
+              </select>
+              <select id="model-select" title="Select Model"></select>
+              <div
+                class="control-item"
+                onclick="vscode.postMessage({ type: 'getModels' })"
+                title="Refresh models"
+                style="font-size: 10px; padding: 2px"
+                >&#8635;</div
+              >
+            </div>
+            <div
+              class="control-item"
+              onclick="vscode.postMessage({ type: 'openTimeoutSettings' })"
+              title="Set request timeout"
+              >&#9881;</div
+            >
+          </div>
+          <div class="controls-right">
+            <button id="send" onclick="sendMsg()" title="Send message"
+              >&#11105;</button
+            >
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <div id="status-indicator">
+          <div class="dot-flashing"></div>
+          <span>Model is thinking...</span>
+        </div>
+        <div class="footer-item"
+          ><span style="opacity: 0.8">&#128421;</span> Local
+          <span style="font-size: 8px; opacity: 0.6">&#9662;</span></div
+        >
+        <button
+          id="stop"
+          onclick="stopGeneration()"
+          title="응답 생성 중단"
+          aria-label="응답 생성 중단"
+          disabled
+        >&#9632;</button>
+      </div>
+    </div>
+    <script>
+      /*INJECT_JS*/
+    </script>
+  </body>
+</html>

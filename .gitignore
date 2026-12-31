@@ -1,0 +1,13 @@
+node_modules/
+.runtime/
+.vscode/
+.claude/
+backups/
+AgentLogs/
+작업기록/
+GitUp/
+*.vsix
+*.log
+*.wav
+.DS_Store
+Thumbs.db

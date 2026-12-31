@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Helper Agent Control Panel</title>
+    <link rel="stylesheet" href="gui.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>✧ Helper Agent GUI</h2>
+      <div id="status-bar" class="status offline"
+        >Checking Server (8005)...</div
+      >
+
+      <div class="card">
+        <div class="label">Test Mode</div>
+        <select
+          id="mode-select"
+          style="
+            width: 100%;
+            background: #3c3c3c;
+            color: #fff;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #555;
+          "
+        >
+          <option value="classify">Intent Classification (의도 분류)</option>
+          <option value="rewrite">Query Rewrite (RAG용 재작성)</option>
+          <option value="compress">Context Compression (요약/압축)</option>
+        </select>
+
+        <div class="label" style="margin-top: 15px">Input Text</div>
+        <textarea
+          id="input-text"
+          rows="4"
+          placeholder="Enter text to process..."
+        ></textarea>
+
+        <button onclick="process()">Run Helper Action</button>
+      </div>
+
+      <div class="card">
+        <div class="label">Result</div>
+        <div id="result">Waiting for input...</div>
+      </div>
+    </div>
+
+    <script src="gui.js"></script>
+  </body>
+</html>

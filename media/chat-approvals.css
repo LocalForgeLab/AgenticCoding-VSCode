@@ -1,0 +1,67 @@
+.approval-widget {
+  background: #2a1a00;
+  border: 1px solid #8b6914;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 11px;
+  margin: 4px 0;
+  align-self: stretch;
+}
+.approval-header {
+  font-weight: bold;
+  color: #f0c060;
+  margin-bottom: 5px;
+}
+.approval-tool {
+  font-family: var(--vscode-editor-font-family, monospace);
+  background: #1a1000;
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-size: 10px;
+  color: #d4a060;
+}
+.approval-args {
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 10px;
+  background: #1a1000;
+  padding: 4px 6px;
+  border-radius: 2px;
+  margin: 4px 0;
+  overflow-x: auto;
+  white-space: pre;
+  color: #c0c0c0;
+}
+.approval-btns {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.btn-permit {
+  background: #1a5c1a;
+  color: #9cec9c;
+  border: none;
+  border-radius: 3px;
+  padding: 3px 12px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.btn-permit:hover {
+  opacity: 0.85;
+}
+.btn-deny {
+  background: #5c1a1a;
+  color: #ec9c9c;
+  border: none;
+  border-radius: 3px;
+  padding: 3px 12px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.btn-deny:hover {
+  opacity: 0.85;
+}
+.approval-result {
+  font-size: 11px;
+  padding: 3px 0;
+  opacity: 0.85;
+}

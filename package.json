@@ -1,0 +1,414 @@
+{
+  "name": "agentic-coding-local-chat",
+  "displayName": "Agentic Coding Local Chat",
+  "description": "Local-model coding chat for VS Code with OpenAI-compatible API, Agent-mode tool calling, task logging, and bounded execution loops.",
+  "version": "0.0.2",
+  "publisher": "plain-local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check:rules": "node scripts/check-code.js",
+    "lint": "eslint src media test scripts cleaner.js eslint.config.cjs --max-warnings 0",
+    "check": "npm run check:rules && npm run lint && npm test",
+    "format": "node scripts/format-code.js",
+    "deploy": "npm run check && node scripts/deploy-all.js"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "agenticCoding",
+          "title": "Agentic Coding",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "agenticCoding": [
+        {
+          "type": "webview",
+          "id": "agenticCoding.chatView",
+          "name": "Local Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "agenticCoding.selectModel",
+        "title": "Agentic Coding: Select Model"
+      },
+      {
+        "command": "agenticCoding.focusChat",
+        "title": "Agentic Coding: Focus Chat"
+      },
+      {
+        "command": "agenticCoding.newChat",
+        "title": "Agentic Coding: New Chat"
+      },
+      {
+        "command": "agenticCoding.insertSelection",
+        "title": "Agentic Coding: Insert Selection"
+      },
+      {
+        "command": "agenticCoding.insertCurrentFile",
+        "title": "Agentic Coding: Insert Current File"
+      },
+      {
+        "command": "agenticCoding.exportSession",
+        "title": "Agentic Coding: Export Session"
+      },
+      {
+        "command": "agenticCoding.copyLastDiff",
+        "title": "Agentic Coding: Copy Last Diff"
+      },
+      {
+        "command": "agenticCoding.saveLastDiff",
+        "title": "Agentic Coding: Save Last Diff"
+      },
+      {
+        "command": "agenticCoding.applyLastPatch",
+        "title": "Agentic Coding: Apply Last Patch"
+      },
+      {
+        "command": "agenticCoding.openLastPatch",
+        "title": "Agentic Coding: Open Last Patch"
+      },
+      {
+        "command": "agenticCoding.revealPatchesFolder",
+        "title": "Agentic Coding: Show Patches Folder"
+      },
+      {
+        "command": "agenticCoding.openLastPatchTarget",
+        "title": "Agentic Coding: Open Last Patch Target"
+      },
+      {
+        "command": "agenticCoding.reviewLastPatchPair",
+        "title": "Agentic Coding: Review Last Patch Pair"
+      },
+      {
+        "command": "agenticCoding.jumpToPatchHunk",
+        "title": "Agentic Coding: Jump To Patch Hunk"
+      },
+      {
+        "command": "agenticCoding.saveReviewNote",
+        "title": "Agentic Coding: Save Review Note"
+      },
+      {
+        "command": "agenticCoding.compareLastPatch",
+        "title": "Agentic Coding: Compare Last Patch"
+      },
+      {
+        "command": "agenticCoding.insertHunkReviewTemplate",
+        "title": "Agentic Coding: Insert Hunk Review Template"
+      },
+      {
+        "command": "agenticCoding.insertReviewStatusTag",
+        "title": "Agentic Coding: Insert Review Status Tag"
+      },
+      {
+        "command": "agenticCoding.continueResponse",
+        "title": "Agentic Coding: Continue Response"
+      },
+      {
+        "command": "agenticCoding.setRequestTimeout",
+        "title": "Agentic Coding: Set Request Timeout"
+      }
+    ],
+    "configuration": {
+      "title": "Agentic Coding",
+      "properties": {
+        "agenticCoding.baseUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:11434/v1",
+          "description": "Base URL for an OpenAI-compatible local server."
+        },
+        "agenticCoding.model": {
+          "type": "string",
+          "default": "",
+          "description": "Model name sent to the chat completions API."
+        },
+        "agenticCoding.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Optional API key. Leave empty for local servers that do not require one."
+        },
+        "agenticCoding.systemPrompt": {
+          "type": "string",
+          "default": "You are a coding assistant inside VS Code. Follow the user's current task in the selected mode. In Agent mode, use structured tools to inspect and apply requested changes; chat code blocks are not applied edits. In Ask or Design mode, explain or propose changes without claiming to have applied them. Discover workspace facts before asking about them. Ask for user decisions that cannot be discovered. Report actual actions, verification results, and remaining limits. Be brief, practical, and code-focused.",
+          "description": "System prompt added to every request."
+        },
+        "agenticCoding.systemProtocolText": {
+          "type": "string",
+          "default": "",
+          "description": "Optional protocol text injected as an extra system message before each request, for example house rules or output constraints."
+        },
+        "agenticCoding.includeWorkspaceSnapshot": {
+          "type": "boolean",
+          "default": true,
+          "description": "When enabled, inject a small host-generated workspace and active-file snapshot so the model does not need to ask for tree/cat-style context as often."
+        },
+        "agenticCoding.maxContextChars": {
+          "type": "number",
+          "default": 128000,
+          "minimum": 4000,
+          "description": "Approximate character budget for conversation history before older messages are trimmed."
+        },
+        "agenticCoding.requestTimeoutMs": {
+          "type": "number",
+          "default": 300000,
+          "minimum": 10000,
+          "description": "Request timeout in milliseconds. Increase this for slower local models."
+        },
+        "agenticCoding.temperature": {
+          "type": "number",
+          "default": 0.1,
+          "minimum": 0,
+          "maximum": 2,
+          "description": "Temperature value sent to the model."
+        },
+        "agenticCoding.repeatPenalty": {
+          "type": "number",
+          "default": 1.15,
+          "minimum": 1,
+          "maximum": 2,
+          "description": "Repetition penalty sent to local servers to prevent repetition loops."
+        },
+        "agenticCoding.maxTokens": {
+          "type": "number",
+          "default": 16384,
+          "minimum": 256,
+          "description": "max_tokens sent to the model. Controls how long the response can be. Increase if output is cut off mid-sentence."
+        },
+        "agenticCoding.maxAutoContinuations": {
+          "type": "integer",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 20,
+          "description": "Maximum automatic continuation requests per message after an output token limit. Incomplete tool calls are regenerated, never executed. Set 0 to disable."
+        },
+        "agenticCoding.maxTaskRounds": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 100,
+          "description": "Maximum agent tool-calling rounds allowed for a single task before stopping."
+        },
+        "agenticCoding.enableWorkspaceRag": {
+          "type": "boolean",
+          "default": false,
+          "description": "When enabled, retrieve relevant workspace chunks through an OpenAI-compatible embeddings endpoint and inject them as extra context before each request."
+        },
+        "agenticCoding.ragBaseUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8038/v1",
+          "description": "Base URL for the OpenAI-compatible embeddings server used by workspace RAG. Recommended default: reuse the main Gemma 4 26B GGUF server on port 8038 when only one GPU model can stay loaded."
+        },
+        "agenticCoding.ragEmbeddingModel": {
+          "type": "string",
+          "default": "",
+          "description": "Embedding model name sent to /embeddings for workspace RAG. Leave empty to auto-detect the first model exposed by the selected local server, which makes different runnable Gemma variants usable without re-editing settings."
+        },
+        "agenticCoding.ragApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Optional API key for the embeddings endpoint. Leave empty for local servers that do not require one."
+        },
+        "agenticCoding.ragMaxFiles": {
+          "type": "number",
+          "default": 12,
+          "minimum": 1,
+          "description": "Maximum number of workspace files to scan for workspace RAG."
+        },
+        "agenticCoding.ragTopK": {
+          "type": "number",
+          "default": 4,
+          "minimum": 1,
+          "description": "How many retrieved workspace chunks to inject into the prompt."
+        },
+        "agenticCoding.ragChunkChars": {
+          "type": "number",
+          "default": 1200,
+          "minimum": 400,
+          "description": "Approximate chunk size in characters for workspace RAG."
+        },
+        "agenticCoding.ragChunkOverlapChars": {
+          "type": "number",
+          "default": 180,
+          "minimum": 0,
+          "description": "Overlap between adjacent workspace RAG chunks in characters."
+        },
+        "agenticCoding.enableRagQueryRewrite": {
+          "type": "boolean",
+          "default": true,
+          "description": "When enabled, ask a helper model such as FunctionGemma-270M to rewrite the user request into a denser retrieval query before embeddings search."
+        },
+        "agenticCoding.enableRagContextCompression": {
+          "type": "boolean",
+          "default": true,
+          "description": "When enabled, ask a helper model such as FunctionGemma-270M to compress retrieved workspace excerpts into transfer notes for the main coding model."
+        },
+        "agenticCoding.ragHelperBaseUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8005/v1",
+          "description": "Base URL for the helper chat model used for query rewrite and packed context transfer. Recommended default: FunctionGemma-270M on port 8005."
+        },
+        "agenticCoding.ragHelperModel": {
+          "type": "string",
+          "default": "functiongemma-270m",
+          "description": "Helper chat model name sent to /chat/completions for RAG rewrite and compression."
+        },
+        "agenticCoding.ragHelperApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Optional API key for the helper RAG model endpoint. Leave empty for local servers that do not require one."
+        },
+        "agenticCoding.ragRewriteMaxTokens": {
+          "type": "number",
+          "default": 256,
+          "minimum": 64,
+          "description": "max_tokens for the helper model when rewriting the retrieval query."
+        },
+        "agenticCoding.ragCompressionMaxTokens": {
+          "type": "number",
+          "default": 768,
+          "minimum": 128,
+          "description": "max_tokens for the helper model when compressing retrieved excerpts into transfer notes."
+        },
+        "agenticCoding.designServerUrl": {
+          "type": "string",
+          "default": "http://localhost:8090",
+          "description": "Base URL for the design token and guide reference server. Default is localhost:8090."
+        },
+        "agenticCoding.enableAutoModeDetection": {
+          "type": "boolean",
+          "default": false,
+          "description": "When enabled, use the FunctionGemma-270M helper agent to automatically detect if the user request is ASK, DESIGN, or AGENT mode."
+        },
+        "agenticCoding.helperBaseUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8005/v1",
+          "description": "Base URL for the FunctionGemma-270M helper agent."
+        },
+        "agenticCoding.helperModel": {
+          "type": "string",
+          "default": "functiongemma-270m",
+          "description": "Model name for the FunctionGemma-270M helper agent."
+        },
+        "agenticCoding.helperApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Optional API key for the helper agent."
+        },
+        "agenticCoding.enableOperationLog": {
+          "type": "boolean",
+          "default": true,
+          "description": "Write JSONL operation logs for prompts, model changes, terminal commands, and verification results."
+        },
+        "agenticCoding.searchBackend": {
+          "type": "string",
+          "enum": [
+            "duckduckgo",
+            "brave"
+          ],
+          "default": "duckduckgo",
+          "description": "web_search 백엔드 선택. brave 선택 시 braveApiKey 필요."
+        },
+        "agenticCoding.braveApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Brave Search API 키. https://brave.com/search/api/ 에서 발급 (월 2000회 무료)."
+        },
+        "agenticCoding.firecrawlApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Firecrawl API 키. 웹 크롤링 품질 향상을 위해 사용됩니다."
+        },
+        "agenticCoding.crawl4aiUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Crawl4AI API 주소 (예: http://localhost:11235/crawl). 설정 시 Firecrawl보다 우선 사용됩니다."
+        },
+        "agenticCoding.readFileMaxChars": {
+          "type": "number",
+          "default": 80000,
+          "minimum": 1000,
+          "description": "read_file 도구가 한 번에 반환하는 최대 문자 수. 초과분은 잘리며 offset/limit으로 나머지 조회 가능."
+        },
+        "agenticCoding.mcpServers": {
+          "type": "array",
+          "default": [],
+          "description": "MCP servers to connect in Agent mode. Each server's tools become available to the model as additional tool calls.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "transport"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Unique identifier for this server (used in tool names: mcp__<name>__<tool>)."
+              },
+              "transport": {
+                "type": "string",
+                "enum": [
+                  "stdio",
+                  "http"
+                ],
+                "description": "'stdio' spawns a child process; 'http' connects via Streamable HTTP."
+              },
+              "command": {
+                "type": "string",
+                "description": "(stdio) Executable to launch the MCP server, e.g. 'npx' or 'python'."
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "(stdio) Arguments for the command."
+              },
+              "env": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "(stdio) Extra environment variables for the server process."
+              },
+              "cwd": {
+                "type": "string",
+                "description": "(stdio) Working directory for the server process."
+              },
+              "url": {
+                "type": "string",
+                "description": "(http) Full URL of the Streamable HTTP MCP endpoint."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "htmlparser2": "^12.0.0",
+    "ws": "^8.20.0"
+  },
+  "devDependencies": {
+    "@babel/generator": "^8.0.6",
+    "@babel/parser": "^8.0.6",
+    "@babel/traverse": "^8.0.6",
+    "eslint": "^10.12.0",
+    "globals": "^17.13.0",
+    "parse5": "^8.0.1",
+    "postcss": "^8.5.28",
+    "prettier": "^3.9.9"
+  }
+}
